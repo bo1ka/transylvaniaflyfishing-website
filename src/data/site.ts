@@ -1,5 +1,5 @@
 export const site = {
-  name: 'Transylvania Fly Fishing',
+  name: 'Outdoor Transylvania Fly Fishing Romania',
   brand: 'Outdoor Transylvania Fly Fishing Romania',
   company: 'Outdoor Transylvania Fly Fishing Romania S.R.L.',
   email: 'transylvaniaflyfishing@yahoo.com',

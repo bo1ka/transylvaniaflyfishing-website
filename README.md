@@ -1,6 +1,6 @@
 # transylvaniaflyfishing.com
 
-Static site for Transylvania Fly Fishing, built with Astro and hosted on Cloudflare Pages.
+Static site for Outdoor Transylvania Fly Fishing Romania, built with Astro and hosted on Cloudflare Pages.
 
 ## Run it
 
