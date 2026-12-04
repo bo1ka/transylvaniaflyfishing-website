@@ -2,12 +2,27 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import RegionMap from '../components/RegionMap.astro';
+import Carousel from '../components/Carousel.astro';
 import { url } from '../lib/url';
 import { site } from '../data/site';
 
 const bucovina = [
-  { name: 'Bistrița Aurie', tag: 'Bucovina', photo: 'catch14', text: 'The golden Bistrița, in the north of the country, for longer trips out of Câmpulung Moldovenesc.', species: 'Brown trout, grayling' },
-  { name: 'Moldova', tag: 'Moldova valley', photo: 'catch18', text: 'The Moldova river and its tributaries, wide gravel water under the Bucovina hills.', species: 'Brown trout, grayling' },
+  { name: 'Moldova', tag: 'Moldova valley', photo: 'moldova-river', text: 'The Moldova river and its tributaries, wide gravel water under the Bucovina hills.', species: 'Brown trout, grayling' },
+  { name: 'Bistrița Aurie', tag: 'Bucovina', photo: 'bistrita-aurie', text: 'The golden Bistrița, in the north of the country, for longer trips out of Câmpulung Moldovenesc.', species: 'Brown trout, grayling' },
+];
+
+const slides = [
+  { src: 'buc-hills', alt: 'Spruce hills and meadows in Bucovina' },
+  { src: 'buc-grayling-hand', alt: 'Grayling held above the river', wide: true },
+  { src: 'buc-moldova-clouds', alt: 'The Moldova river under a blue sky' },
+  { src: 'catch-trout-bucovina', alt: 'Wild brown trout from Bucovina' },
+  { src: 'buc-moldova-trees', alt: 'The Moldova river between the trees' },
+  { src: 'buc-grayling-stones', alt: 'Grayling from the Moldova river' },
+  { src: 'buc-moldova-rock', alt: 'A rock wall on the Moldova river' },
+  { src: 'buc-trout-hand', alt: 'Wild brown trout in the hand' },
+  { src: 'buc-grayling-rise', alt: 'Grayling on the line in the Moldova river' },
+  { src: 'buc-trout-water', alt: 'Wild brown trout in clear shallow water' },
+  { src: 'buc-grayling-close', alt: 'Grayling close up' },
 ];
 ---
 <Base title="Bucovina · Outdoor Transylvania Fly Fishing Romania" description="The rivers Outdoor Transylvania Fly Fishing Romania guides on in Bucovina: the Bistrița Aurie and the Moldova, for longer trips in the north of Romania." current="/bucovina/">
@@ -15,17 +30,19 @@ const bucovina = [
     <div class="wrap region-body">
       <div class="grid-2 region-head">
         <div class="prose">
-          <div class="eyebrow">Bucovina</div>
-          <h1>Bucovina and the Moldova valley</h1>
-          <p>For longer trips Seb takes guests to the north of the country, where his own story with fishing began.</p>
+          <h1>Bucovina <span class="sub">(Rarău Mountains)</span></h1>
+          <h3>Europe's Best-Kept Secret, Where Time Stands Still</h3>
+          <p>If you are searching for a destination that doesn't just show you sights, but touches your soul, look no further than Bucovina.</p>
+          <p>Tucked away in the northeastern corner of Romania, this enchanting region is one of the very few places left in Europe where the medieval past and vibrant rural traditions live in perfect harmony with untouched nature.</p>
           <p>Wild brown trout and grayling. Catch and release, barbless, licences arranged by the guide. Season {site.season}.</p>
           <div class="facts">
             <span>Waters</span><span>{bucovina.map((r) => r.name).join(', ')}</span>
-            <span>Getting there</span><span>Longer trips out of Câmpulung Moldovenesc</span>
+            <span>Getting there</span><span>About five hours (around 225 km by road) from Cluj-Napoca airport, or about two hours (around 85 km by road) from Suceava airport</span>
           </div>
         </div>
         <RegionMap region="bucovina" />
       </div>
+      <Carousel slides={slides} />
       <div class="grid-3">
         {bucovina.map((r) => (
           <article class="card">
@@ -38,37 +55,44 @@ const bucovina = [
           </article>
         ))}
       </div>
-      <div class="prose">
+      <div class="wave-rule" aria-hidden="true"></div>
+      <div class="prose wide-prose">
         <h2>Why travel to Bucovina?</h2>
-        <p>Bucovina is the wooded north of Romania, a land of painted monasteries, wooden villages and long mountain valleys. Life here still follows the seasons, the welcome is generous, and the rivers run clear through spruce forest.</p>
+        <p>Here is why Bucovina deserves a top spot on your travel bucket list:</p>
+        <h3>The "Sistine Chapel of the East" and UNESCO Wonders</h3>
+        <p>Imagine walking up to a 500-year-old monastery completely covered in breathtaking, vivid frescoes, not on the inside, but on the outside walls, fully exposed to the elements yet beautifully preserved. Bucovina's painted monasteries are world-famous UNESCO Heritage sites.</p>
+        <p>You will witness the enigmatic "Voroneț Blue" (a sapphire shade whose exact medieval formula remains a mystery) and the dramatic "Ladder of Divine Ascent" at Sucevița Monastery, framed by massive fortress walls.</p>
+        <h3>Fairytale Landscapes and Mountain Escapes</h3>
+        <p>Bucovina is a paradise for nature lovers. You can drive through Pasul Palma (Palma Pass), a winding mountain road offering panoramic views of endless pine forests, or fly over the canopy on the longest zipline in Central Europe.</p>
+        <p>For hikers, the towering, jagged cliffs of the "Pietrele Doamnei" (The Lady's Stones) in the Rarău Mountains offer dramatic vistas that will leave you breathless.</p>
+        <h3>A Living Treasury of Crafts</h3>
+        <p>This is not a place where traditions are kept in dusty museums; people here actually live them. You will visit local homes in Vama or Ciocănești to see artists meticulously decorating Easter eggs with beeswax, a centuries-old geometric art. You can also visit Marginea, the only place in Europe where craftsmen still create unique black pottery using ancient Dacian techniques.</p>
+        <h3>Hospitality That Feels Like Family</h3>
+        <p>In Bucovina, you are not a tourist; you are a guest. The local guesthouses (pensiuni) are famous for their unmatched warmth. You will feast on organic, farm-to-table cuisine: savory Borș Rădăuțean (garlic-chicken soup), wild forest mushrooms cooked in fresh sour cream, and homemade Poale-n Brâu (sweet cheese pastries) served straight from the oven.</p>
       </div>
       <div class="grid-3">
         <article class="card">
-          <div class="frame ratio-32"><Photo class="photo" src="bucovina-rarau" alt="The Pietrele Doamnei rock towers above spruce forest on Rarău" /></div>
+          <div class="frame ratio-32"><Photo class="photo" src="buc-rarau" alt="The Pietrele Doamnei rock towers above spruce forest on Rarău" /></div>
           <div class="card-body">
             <div class="eyebrow">Spectacular nature</div>
-            <h3>Rarău and Giumalău</h3>
+            <h3>Rarău (Pietrele Doamnei)</h3>
             <p>The two massifs that rise above Câmpulung Moldovenesc, with the limestone towers of Pietrele Doamnei, the Lady's Rocks, on the skyline. Spruce forest, alpine meadows and marked trails for hiking, mountain biking and wildlife watching, a short drive from the Moldova river.</p>
           </div>
         </article>
         <article class="card">
-          <div class="frame ratio-32"><Photo class="photo" src="bucovina-voronet" alt="Voroneț Monastery with its painted outer walls" /></div>
+          <div class="frame ratio-32"><Photo class="photo" src="buc-voronet" alt="Voroneț Monastery with its painted outer walls" /></div>
           <div class="card-body">
             <div class="eyebrow">Well preserved history</div>
             <h3>The painted monasteries</h3>
             <p>Voroneț, Humor, Moldovița and Sucevița, their outer walls covered in frescoes painted in the 15th and 16th centuries. They are UNESCO World Heritage sites, and Voroneț, famous for its blue, stands just outside Gura Humorului.</p>
           </div>
         </article>
-        <article class="card">
-          <div class="frame ratio-32"><Photo class="photo" src="bucovina-ciocanesti" alt="A house in Ciocănești painted with traditional motifs" /></div>
-          <div class="card-body">
-            <div class="eyebrow">Unbelievable places</div>
-            <h3>Ciocănești</h3>
-            <p>A village on the Bistrița Aurie where the houses are painted with the same traditional motifs as the region's decorated Easter eggs. It has a museum of painted eggs, and the river runs right past it.</p>
-          </div>
-        </article>
       </div>
-      <p class="credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Pietrele_Doamnei_and_Piatra_%C8%98oimului_rocks.jpg" rel="noopener">Constantin I. Barbu</a>, <a href="https://commons.wikimedia.org/wiki/File:M%C4%83n%C4%83stirea_Vorone%C8%9B_vedere_laterala_08.jpg" rel="noopener">Mihai Raducanu</a>, <a href="https://commons.wikimedia.org/wiki/File:Cioc%C4%83ne%C8%99ti,_Suceava.05.jpg" rel="noopener">Nenea hartia</a>, via Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, cropped.</p>
+      <div class="prose vibe">
+        <h3>The Vibe</h3>
+        <p>Authentic, peaceful, and deeply spiritual. Don't just travel: go fishing on the beautiful Moldova River (grayling and brown trout) with an exceptional tour and fishing guide who will take care of absolutely everything you'll need throughout your trip.</p>
+        <p class="vibe-close">Travel back in time and come discover the magic, the aromas, and the timeless spirit of Bucovina!</p>
+      </div>
     </div>
   </section>
 
@@ -87,9 +111,13 @@ const bucovina = [
   /* Each region is its own block: its own map, facts and rivers, with nothing shared between the two. */
   .region { padding: clamp(28px, 3vw, 40px) 0 0; }
   .region + .page-body { padding-top: clamp(24px, 2.5vw, 32px); }
+  .wide-prose { max-width: none; }
+  .vibe { max-width: 78ch; }
+  .vibe-close { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.25; color: var(--accent); }
   .region-body { display: flex; flex-direction: column; gap: clamp(24px, 2.5vw, 32px); }
   .region-head { align-items: center; }
   .region-head h1 { font-size: clamp(38px, 5vw, 64px); line-height: 1.05; color: var(--ink); }
+  .region-head h1 .sub { display: block; margin-top: 6px; font-size: .5em; font-style: italic; color: var(--ink-2); }
   .region-head .facts { margin-top: 8px; max-width: 52ch; }
 
   .region-dark { background-color: var(--dark); color: var(--on-dark); }
