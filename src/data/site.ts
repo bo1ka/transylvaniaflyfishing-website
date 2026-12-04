@@ -16,6 +16,7 @@ export const site = {
   partners: [
     ['Zefix Fly Fishing', 'https://www.zefixflyfishing.de/', 'logo_zefix'],
     ['Troutline', 'https://www.troutline.ro/', 'logo_troutline'],
+    ['Axe & Knife', 'https://www.facebook.com/share/18fdhisW9g/', 'logo_axeknife'],
   ],
 };
 
