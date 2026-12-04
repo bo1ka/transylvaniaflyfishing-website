@@ -1,0 +1,203 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import RegionMap from '../components/RegionMap.astro';
+import { url } from '../lib/url';
+import { site } from '../data/site';
+
+const apuseni = [
+  {
+    name: 'Someșul Cald',
+    tag: 'Small water',
+    photo: 'doda-pilii-river',
+    text: 'The upper river and its side streams around Doda Pilii, inside the Apuseni Nature Park. Small, clear, technical water for short casts and careful wading.',
+    species: 'Wild brown trout',
+  },
+  {
+    name: 'Someșul Rece',
+    tag: 'Freestone',
+    photo: 'somesul-rece',
+    text: 'The sister river of the Someșul Cald, running through forest and gorge to meet it below the lake. A different character on the same trip.',
+    species: 'Wild brown trout, grayling',
+  },
+  {
+    name: 'Crișul Repede',
+    tag: 'Western Apuseni',
+    photo: 'crisul-repede',
+    text: 'The Crișul Repede drains the western side of the Apuseni. Seb guides the stretch from the Iad confluence near Bulz down to Bălnaca, close to 9 km of river.',
+    species: 'Wild brown trout, grayling',
+  },
+  {
+    name: 'Iad River',
+    tag: 'Hell Valley',
+    photo: 'iad-river',
+    text: 'The river of Valea Iadului, the Hell Valley. Seb guides it below the Leșu dam, about 21 km down to where it joins the Crișul Repede.',
+    species: 'Wild brown trout, grayling',
+  },
+];
+
+const slides = [
+  { src: 'river4', alt: 'Apuseni river gorge', wide: true },
+  { src: 'catch-trout-net', alt: 'Wild brown trout in the net' },
+  { src: 'catch-grayling-rod', alt: 'Grayling beside a fly rod' },
+  { src: 'crisul-repede', alt: 'The Crișul Repede', wide: true },
+  { src: 'catch-grayling-river', alt: 'Grayling held above the river' },
+  { src: 'catch-trout-shallows', alt: 'Wild brown trout in the shallows' },
+  { src: 'catch-grayling-net', alt: 'Grayling in the net' },
+  { src: 'river-drone', alt: 'An Apuseni river from above', wide: true },
+  { src: 'catch-grayling-gold', alt: 'Grayling in the hand' },
+  { src: 'catch-trout-water', alt: 'Wild brown trout in the water' },
+  { src: 'catch-grayling-reel', alt: 'Grayling beside a rod and reel' },
+  { src: 'river1', alt: 'A weir on an Apuseni river', wide: true },
+  { src: 'catch-grayling-fin', alt: 'Grayling with its dorsal fin raised' },
+  { src: 'catch-trout-head', alt: 'Wild brown trout' },
+  { src: 'catch-grayling-hand', alt: 'Grayling over the net' },
+  { src: 'doda-pilii-angler', alt: 'Fly fishing near Doda Pilii', wide: true },
+];
+---
+<Base title="Transylvania · Outdoor Transylvania Fly Fishing Romania" description="The rivers Outdoor Transylvania Fly Fishing Romania guides on in the Apuseni Mountains of Transylvania: Someșul Cald, Doda Pilii, Someșul Rece and the Criș rivers." current="/transylvania/">
+  <section id="apuseni" class="region">
+    <div class="wrap region-body">
+      <div class="grid-2 region-head">
+        <div class="prose">
+          <h1>Transylvania <span class="sub">(Apuseni Mountains)</span></h1>
+          <h3>The Untamed Magic of the Apuseni Mountains</h3>
+          <p>When most travelers think of Transylvania, they picture Dracula's castle and medieval towns. But the true, beating heart of this mythical land lies hidden in the Apuseni Mountains, with the magical Someșul Cald River, the Someșul Rece River, the Hell Valley River and part of the Crișul Repede.</p>
+          <p>This is a realm of deep valleys, roaring rivers, dramatic limestone cliffs, and mysterious caves where ancient legends are still whispered by the locals.</p>
+          <p>Wild brown trout and grayling. Catch and release, barbless, licences arranged by the guide. Season {site.season}.</p>
+          <div class="facts">
+            <span>Waters</span><span>Someșul Cald, Someșul Rece, Criș River and Iad River</span>
+            <span>Getting there</span><span>About two hours (around 100 km by road) from Cluj-Napoca airport</span>
+          </div>
+        </div>
+        <RegionMap region="apuseni" />
+      </div>
+      <div class="carousel" data-carousel>
+        <div class="car-track">
+          {slides.map((p) => (
+            <div class:list={['tile', { wide: p.wide }]}>
+              <Photo class="photo" sizes={p.wide ? '(min-width: 800px) 50vw, 90vw' : '(min-width: 800px) 30vw, 70vw'} src={p.src} alt={p.alt} />
+            </div>
+          ))}
+        </div>
+        <button type="button" class="car-btn prev" aria-label="Previous photos">‹</button>
+        <button type="button" class="car-btn next" aria-label="Next photos">›</button>
+      </div>
+      <div class="grid-3">
+        {apuseni.map((r) => (
+          <article class="card">
+            <div class="frame ratio-32"><Photo class="photo" src={r.photo} alt={r.name} /></div>
+            <div class="card-body">
+              <div class="row"><h3>{r.name}</h3><span class="tag">{r.tag}</span></div>
+              <p>{r.text}</p>
+              <div class="facts"><span>Species</span><span>{r.species}</span></div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="wave-rule" aria-hidden="true"></div>
+      <div class="prose">
+        <h2>Why travel to Transylvania?</h2>
+        <p>Transylvania is a cultural centre for foreigners and locals alike, the country's largest and best known region, and where most of Romania's tourism lives. The medieval towns and architecture scattered through it are some of the oldest and best preserved in the country.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="frame ratio-32"><Photo class="photo" src="valul-miresei" alt="The Vălul Miresei waterfall, the Bride's Veil" /></div>
+          <div class="card-body">
+            <div class="eyebrow">Spectacular nature</div>
+            <h3>Apuseni Nature Park</h3>
+            <p>A real paradise of mountain ridges, mysterious caves and underground rivers, deep valleys and gorges, and home to the Vălul Miresei waterfall (the Bride's Veil). Caving, hiking, mountain biking, climbing, wildlife and bird watching. The Someșul Cald crosses the park from west to east.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="frame ratio-32"><Photo class="photo" src="cluj-church" alt="St. Michael's Church above the rooftops of Cluj-Napoca" /></div>
+          <div class="card-body">
+            <div class="eyebrow">Well preserved history</div>
+            <h3>Cluj-Napoca</h3>
+            <p>The unofficial capital of Transylvania. No vampires, but castles, fortresses, botanical gardens, museums and parks, local specialties and international cuisine, and a vibrant arts scene from traditional to progressive.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="frame ratio-32"><Photo class="photo" src="salina-turda-new" alt="Inside the Turda Salt Mine" /></div>
+          <div class="card-body">
+            <div class="eyebrow">Unbelievable places</div>
+            <h3>Turda Salt Mine</h3>
+            <p>Ranked first among the coolest underground places in the world by Business Insider. Excavated by hand since the 13th century, now an underground museum and recreation centre with an amphitheatre, sports areas and a lake.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap page-body">
+    <div class="tint prose">
+      <p>Want to fish two regions in one trip? Say so in the request and Seb will plan the route. <a href={url('/book/')}>Book your trip</a> or see <a href={url('/bucovina/')}>the rivers of Bucovina</a>.</p>
+    </div>
+  </div>
+</Base>
+
+<script>
+  document.querySelectorAll('[data-carousel]').forEach((el) => {
+    const track = el.querySelector('.car-track');
+    const tiles = [...track.children];
+    let timer;
+    const move = (dir) => {
+      const left = track.scrollLeft;
+      const max = track.scrollWidth - track.clientWidth;
+      if (dir > 0 && left >= max - 4) return track.scrollTo({ left: 0, behavior: 'smooth' });
+      if (dir < 0 && left <= 4) return track.scrollTo({ left: max, behavior: 'smooth' });
+      const edges = tiles.map((t) => t.offsetLeft - tiles[0].offsetLeft);
+      const target = dir > 0 ? edges.find((x) => x > left + 4) : [...edges].reverse().find((x) => x < left - 4);
+      track.scrollTo({ left: Math.min(target ?? 0, max), behavior: 'smooth' });
+    };
+    const stop = () => clearInterval(timer);
+    const play = () => {
+      stop();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => move(1), 3500);
+    };
+    el.querySelector('.prev').addEventListener('click', () => { move(-1); play(); });
+    el.querySelector('.next').addEventListener('click', () => { move(1); play(); });
+    el.addEventListener('mouseenter', stop);
+    el.addEventListener('mouseleave', play);
+    track.addEventListener('touchstart', stop, { passive: true });
+    play();
+  });
+</script>
+
+<style>
+  .carousel { position: relative; }
+  .car-track { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; border-radius: var(--radius); }
+  .car-track::-webkit-scrollbar { display: none; }
+  .tile { flex: 0 0 auto; height: clamp(260px, 34vw, 460px); aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--radius); background: var(--line-2); scroll-snap-align: start; }
+  .tile.wide { aspect-ratio: 3 / 2; }
+  .car-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(20, 30, 27, .55); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 3px; transition: background-color .2s; }
+  .car-btn:hover { background: rgba(20, 30, 27, .8); }
+  .car-btn.prev { left: 14px; }
+  .car-btn.next { right: 14px; }
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .tag { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+
+  /* Each region is its own block: its own map, facts and rivers, with nothing shared between the two. */
+  .region { padding: clamp(28px, 3vw, 40px) 0 0; }
+  .region + .page-body { padding-top: clamp(24px, 2.5vw, 32px); }
+  .region-body { display: flex; flex-direction: column; gap: clamp(24px, 2.5vw, 32px); }
+  .region-head { align-items: center; }
+  .region-head h1 { font-size: clamp(38px, 5vw, 64px); line-height: 1.05; color: var(--ink); }
+  .region-head h1 .sub { display: block; margin-top: 6px; font-size: .5em; font-style: italic; color: var(--ink-2); }
+  .region-head .facts { margin-top: 8px; max-width: 52ch; }
+
+  .region-dark { background-color: var(--dark); color: var(--on-dark); }
+  .region-dark .prose { color: var(--on-dark-2); }
+  .region-dark .prose h2 { color: var(--on-dark); }
+  .region-dark .region-head h1 { color: var(--on-dark); }
+  .region-dark .eyebrow { color: var(--accent-on-dark); }
+  .region-dark .region-head .facts { border-top-color: rgba(245, 242, 236, .16); color: var(--on-dark); }
+  .region-dark .region-head .facts span:nth-child(odd) { color: var(--on-dark-2); }
+  .region-dark :global(.region-map) { background-color: var(--dark-2); box-shadow: inset 0 0 0 1px rgba(245, 242, 236, .08); }
+  .region-dark .card { border-color: transparent; color: var(--ink); }
+  .credit { margin-top: calc(-1 * clamp(16px, 3vw, 40px)); font-size: 12px; line-height: 1.5; color: var(--muted); }
+  .region-dark .credit { color: var(--on-dark-2); }
+  .region-dark .credit a { color: var(--on-dark); text-decoration: underline; text-underline-offset: 3px; }
+  .region-dark + .page-body { padding-top: clamp(40px, 5vw, 72px); }
+</style>

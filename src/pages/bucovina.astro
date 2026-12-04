@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import RegionMap from '../components/RegionMap.astro';
+import { url } from '../lib/url';
+import { site } from '../data/site';
+
+const bucovina = [
+  { name: 'Bistrița Aurie', tag: 'Bucovina', photo: 'catch14', text: 'The golden Bistrița, in the north of the country, for longer trips out of Câmpulung Moldovenesc.', species: 'Brown trout, grayling' },
+  { name: 'Moldova', tag: 'Moldova valley', photo: 'catch18', text: 'The Moldova river and its tributaries, wide gravel water under the Bucovina hills.', species: 'Brown trout, grayling' },
+];
+---
+<Base title="Bucovina · Outdoor Transylvania Fly Fishing Romania" description="The rivers Outdoor Transylvania Fly Fishing Romania guides on in Bucovina: the Bistrița Aurie and the Moldova, for longer trips in the north of Romania." current="/bucovina/">
+  <section id="bucovina" class="region region-dark contours">
+    <div class="wrap region-body">
+      <div class="grid-2 region-head">
+        <div class="prose">
+          <div class="eyebrow">Bucovina</div>
+          <h1>Bucovina and the Moldova valley</h1>
+          <p>For longer trips Seb takes guests to the north of the country, where his own story with fishing began.</p>
+          <p>Wild brown trout and grayling. Catch and release, barbless, licences arranged by the guide. Season {site.season}.</p>
+          <div class="facts">
+            <span>Waters</span><span>{bucovina.map((r) => r.name).join(', ')}</span>
+            <span>Getting there</span><span>Longer trips out of Câmpulung Moldovenesc</span>
+          </div>
+        </div>
+        <RegionMap region="bucovina" />
+      </div>
+      <div class="grid-3">
+        {bucovina.map((r) => (
+          <article class="card">
+            <div class="frame ratio-32"><Photo class="photo" src={r.photo} alt={r.name} /></div>
+            <div class="card-body">
+              <div class="row"><h3>{r.name}</h3><span class="tag">{r.tag}</span></div>
+              <p>{r.text}</p>
+              <div class="facts"><span>Species</span><span>{r.species}</span></div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="prose">
+        <h2>Why travel to Bucovina?</h2>
+        <p>Bucovina is the wooded north of Romania, a land of painted monasteries, wooden villages and long mountain valleys. Life here still follows the seasons, the welcome is generous, and the rivers run clear through spruce forest.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="frame ratio-32"><Photo class="photo" src="bucovina-rarau" alt="The Pietrele Doamnei rock towers above spruce forest on Rarău" /></div>
+          <div class="card-body">
+            <div class="eyebrow">Spectacular nature</div>
+            <h3>Rarău and Giumalău</h3>
+            <p>The two massifs that rise above Câmpulung Moldovenesc, with the limestone towers of Pietrele Doamnei, the Lady's Rocks, on the skyline. Spruce forest, alpine meadows and marked trails for hiking, mountain biking and wildlife watching, a short drive from the Moldova river.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="frame ratio-32"><Photo class="photo" src="bucovina-voronet" alt="Voroneț Monastery with its painted outer walls" /></div>
+          <div class="card-body">
+            <div class="eyebrow">Well preserved history</div>
+            <h3>The painted monasteries</h3>
+            <p>Voroneț, Humor, Moldovița and Sucevița, their outer walls covered in frescoes painted in the 15th and 16th centuries. They are UNESCO World Heritage sites, and Voroneț, famous for its blue, stands just outside Gura Humorului.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="frame ratio-32"><Photo class="photo" src="bucovina-ciocanesti" alt="A house in Ciocănești painted with traditional motifs" /></div>
+          <div class="card-body">
+            <div class="eyebrow">Unbelievable places</div>
+            <h3>Ciocănești</h3>
+            <p>A village on the Bistrița Aurie where the houses are painted with the same traditional motifs as the region's decorated Easter eggs. It has a museum of painted eggs, and the river runs right past it.</p>
+          </div>
+        </article>
+      </div>
+      <p class="credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:Pietrele_Doamnei_and_Piatra_%C8%98oimului_rocks.jpg" rel="noopener">Constantin I. Barbu</a>, <a href="https://commons.wikimedia.org/wiki/File:M%C4%83n%C4%83stirea_Vorone%C8%9B_vedere_laterala_08.jpg" rel="noopener">Mihai Raducanu</a>, <a href="https://commons.wikimedia.org/wiki/File:Cioc%C4%83ne%C8%99ti,_Suceava.05.jpg" rel="noopener">Nenea hartia</a>, via Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, cropped.</p>
+    </div>
+  </section>
+
+  <div class="wrap page-body">
+    <div class="tint prose">
+      <p>Want to fish two regions in one trip? Say so in the request and Seb will plan the route. <a href={url('/book/')}>Book your trip</a> or see <a href={url('/transylvania/')}>the rivers of Transylvania</a>.</p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .tag { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+
+  /* Each region is its own block: its own map, facts and rivers, with nothing shared between the two. */
+  .region { padding: clamp(28px, 3vw, 40px) 0 clamp(48px, 7vw, 96px); }
+  .region-body { display: flex; flex-direction: column; gap: clamp(24px, 2.5vw, 32px); }
+  .region-head { align-items: center; }
+  .region-head h1 { font-size: clamp(38px, 5vw, 64px); line-height: 1.05; color: var(--ink); }
+  .region-head .facts { margin-top: 8px; max-width: 52ch; }
+
+  .region-dark { background-color: var(--dark); color: var(--on-dark); }
+  .region-dark .prose { color: var(--on-dark-2); }
+  .region-dark .prose h2 { color: var(--on-dark); }
+  .region-dark .region-head h1 { color: var(--on-dark); }
+  .region-dark .eyebrow { color: var(--accent-on-dark); }
+  .region-dark .region-head .facts { border-top-color: rgba(245, 242, 236, .16); color: var(--on-dark); }
+  .region-dark .region-head .facts span:nth-child(odd) { color: var(--on-dark-2); }
+  .region-dark :global(.region-map) { background-color: var(--dark-2); box-shadow: inset 0 0 0 1px rgba(245, 242, 236, .08); }
+  .region-dark .card { border-color: transparent; color: var(--ink); }
+  .credit { margin-top: calc(-1 * clamp(16px, 3vw, 40px)); font-size: 12px; line-height: 1.5; color: var(--muted); }
+  .region-dark .credit { color: var(--on-dark-2); }
+  .region-dark .credit a { color: var(--on-dark); text-decoration: underline; text-underline-offset: 3px; }
+  .region-dark + .page-body { padding-top: clamp(40px, 5vw, 72px); }
+</style>
