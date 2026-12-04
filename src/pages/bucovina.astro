@@ -11,7 +11,7 @@ const bucovina = [
 ];
 ---
 <Base title="Bucovina · Outdoor Transylvania Fly Fishing Romania" description="The rivers Outdoor Transylvania Fly Fishing Romania guides on in Bucovina: the Bistrița Aurie and the Moldova, for longer trips in the north of Romania." current="/bucovina/">
-  <section id="bucovina" class="region region-dark contours">
+  <section id="bucovina" class="region">
     <div class="wrap region-body">
       <div class="grid-2 region-head">
         <div class="prose">
@@ -85,7 +85,8 @@ const bucovina = [
   .tag { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
 
   /* Each region is its own block: its own map, facts and rivers, with nothing shared between the two. */
-  .region { padding: clamp(28px, 3vw, 40px) 0 clamp(48px, 7vw, 96px); }
+  .region { padding: clamp(28px, 3vw, 40px) 0 0; }
+  .region + .page-body { padding-top: clamp(24px, 2.5vw, 32px); }
   .region-body { display: flex; flex-direction: column; gap: clamp(24px, 2.5vw, 32px); }
   .region-head { align-items: center; }
   .region-head h1 { font-size: clamp(38px, 5vw, 64px); line-height: 1.05; color: var(--ink); }

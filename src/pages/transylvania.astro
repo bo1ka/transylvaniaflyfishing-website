@@ -126,6 +126,11 @@ const slides = [
           </div>
         </article>
       </div>
+      <div class="prose vibe">
+        <h3>The Vibe</h3>
+        <p>Wild, adventurous, mysterious, and deeply peaceful. Leave the mainstream tourist attractions behind and discover fly fishing on the three rivers (grayling and brown trout) with an exceptional tour and fishing guide who will take care of absolutely everything you'll need throughout your trip. Visit the roaring waterfalls, ancient fortresses, and the grandeur of unspoiled nature.</p>
+        <p class="vibe-close">Your mountain adventure in Transylvania awaits!</p>
+      </div>
     </div>
   </section>
 
@@ -165,6 +170,8 @@ const slides = [
 </script>
 
 <style>
+  .vibe { max-width: 78ch; }
+  .vibe-close { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.25; color: var(--accent); }
   .carousel { position: relative; }
   .car-track { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; border-radius: var(--radius); }
   .car-track::-webkit-scrollbar { display: none; }
