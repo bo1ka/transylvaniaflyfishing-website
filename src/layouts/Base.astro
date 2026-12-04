@@ -174,7 +174,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   :global(body.has-hero) .site-header:has(#menu:checked) .menu-toggle { color: var(--ink); border-color: #CFC8BC; }
   :global(body.has-hero) .site-header:has(#menu:checked) .brand-sub { color: var(--accent); }
 
-  .site-footer { margin-top: var(--section); background: var(--bg-2); }
+  .site-footer { margin-top: clamp(32px, 3.5vw, 48px); background: var(--bg-2); }
   .foot-rule { margin-top: -6px; }
   .foot { padding-top: 40px; padding-bottom: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 28px; font-size: 13px; color: var(--ink-2); line-height: 1.6; }
   @media (min-width: 760px) { .foot { padding-left: max(var(--pad-x), calc(440px - (100vw - min(100vw, var(--wrap))) / 2)); } }

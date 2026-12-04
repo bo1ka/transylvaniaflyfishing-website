@@ -44,6 +44,7 @@ const nymphs = [
         <p class="bio">Hello! My name is Sebastian and I am a fishing guide. My entire life I have spent learning to respect nature, the traditions and the people around me.</p>
         <p class="bio">Serving in the Romanian Army for more than 29 years has made me aware of the importance of trust and camaraderie and made me appreciate all the good things that life gives us. I am also a military veteran.</p>
         <p class="bio">I will be glad to share with you the beautiful experience of Transylvania and Bucovina, with all the history, wild nature, spectacular sights and beautiful rivers.</p>
+        <p class="bio">Guided tours of tourist attractions are also available. If you, or the family and friends travelling with you, would like a day away from the river, I can show you the places worth the detour: the old town of Cluj-Napoca, the Turda Salt Mine, the Apuseni Nature Park, the Vălul Miresei waterfall, the Medieval Fortress of Bologa and many others. Tell me what you would like to see and I will plan the day around it.</p>
       </div>
     </div>
   </section>
@@ -59,71 +60,75 @@ const nymphs = [
   <div class="wrap page-body">
     <div class="frame ratio-219"><Photo class="photo" sizes="100vw" src="guide18" alt="Guiding in the Apuseni Mountains" /></div>
 
-    <div class="grid-3">
-      <article class="card">
-        <div class="frame ratio-43"><Photo class="photo" sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" src="catch12" alt="" /></div>
-        <div class="card-body">
-          <div class="eyebrow">River guiding</div>
-          <h3>Your partner on the water</h3>
-          <p>The guide will be your best partner and friend throughout your stay. He organises the trip to fit your wish list and to the highest standards. Come as a guest, leave as a friend.</p>
-        </div>
-      </article>
-      <article class="card">
-        <div class="frame ratio-43"><Photo class="photo" sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" src="cluj" alt="" /></div>
-        <div class="card-body">
-          <div class="eyebrow">Sightseeing tours</div>
-          <h3>Cluj-Napoca and beyond</h3>
-          <p>One-day trips to Cluj-Napoca, the Turda Salt Mine, the Apuseni Nature Park or the Vălul Miresei waterfall. For groups larger than four there are two guides, included in the price.</p>
-        </div>
-      </article>
-      <article class="card">
-        <div class="frame ratio-43"><Photo class="photo" sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" src="guide12" alt="" /></div>
-        <div class="card-body">
-          <div class="eyebrow">New generations</div>
-          <h3>Courses for children and beginners</h3>
-          <p>Every year we run fly fishing and casting courses, with children as the main audience, teaching the secrets of the sport and why we protect nature. Beginners of any age are welcome. Survival and first aid trips too.</p>
-        </div>
-      </article>
+    <div class="packages">
+    <div class="prose">
+      <h2>The packages</h2>
+      <p>Packages are valid for a minimum stay of two days, and prices apply per person.</p>
     </div>
-
     <div class="grid-2 top">
-      <div class="prose">
-        <h2>The packages</h2>
-        <p>Packages are all-inclusive, for a minimum of two days and two people. The price covers accommodation, meals and drinks, fishing licences for the river or the lake, a professional guide available around the clock, and dry flies. The guide provides whatever you need for the duration of your stay.</p>
-        <p>All fishing equipment can be rented on request. Transportation is not included in the price. On request we organise one-day sightseeing trips so you also get to see the area.</p>
-        <p>The season runs {site.season}. Catch and release on every river we guide: brown trout, lake trout and grayling.</p>
-        <a href={url('/book/')} class="btn btn-accent">Book your trip</a>
+      <div class="panel prose">
+        <h3>Standard</h3>
+        <h4>Guiding</h4>
+        <p>A professional guide is available around the clock and provides whatever you need for the duration of your stay. Several flies are included.</p>
+        <h4>Accommodation</h4>
+        <p>You stay in a guest house, a three-star B&amp;B or a private lodge, and we make all the necessary reservations.</p>
+        <h4>Meals</h4>
+        <p>Three meals a day with traditional food and organic products.</p>
+        <h4>Licence</h4>
+        <p>Fishing licences, national and local, for the river are included.</p>
       </div>
       <div class="panel prose">
+        <h3>Extra</h3>
+        <p>Not part of the standard package. Available on request:</p>
+        <ul>
+          <li>Tickets for museums (the Botanical Garden, the Turda Salt Mine etc.)</li>
+          <li>You can rent a car, or we can manage that for you, for both Transylvania and Bucovina</li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel summary-box">
+      <div class="prose">
         <h3>Included in the price</h3>
         <ul>
           <li>All the necessary reservations</li>
-          <li>Hotel, B&amp;B (3 star) or private lodge, three meals a day with traditional food and organic products</li>
-          <li>Fishing licence</li>
+          <li>Guest house, B&amp;B (3 star) or private lodge, three meals a day with traditional food and organic products</li>
+          <li>Fishing licence (national and local)</li>
           <li>24-hour fishing and tourist guiding</li>
-          <li>Dry flies; full equipment (waders, boots, rods, reels, flies, vise, materials) on request</li>
+          <li>Several flies</li>
         </ul>
+      </div>
+      <div class="prose">
         <h3>Not included</h3>
         <ul>
-          <li>Transport to and from the area (airport pickup from Cluj-Napoca on request)</li>
-          <li>Tickets for museums, the Botanical Garden or the Turda Salt Mine</li>
+          <li>Transport to and from the fishing areas in Transylvania and Bucovina (airport pickup from Cluj-Napoca on request)</li>
+          <li>Tickets for museums (the Botanical Garden, the Turda Salt Mine etc.)</li>
         </ul>
       </div>
     </div>
+    <div class="prose">
+      <p>The season runs {site.season}. Catch and release on every river we guide: brown trout, lake trout and grayling.</p>
+      <a href={url('/book/')} class="btn btn-accent">Book your trip</a>
+    </div>
+    </div>
 
+    <div class="packages">
     <div class="prose">
       <h2>Recommended flies</h2>
-      <p>What works on the rivers of the Apuseni, from Sebi's own box.</p>
+      <p>What works on the rivers of the Apuseni, from Seb's own box.</p>
     </div>
-    <div class="grid-2 top">
+    <div class="grid-2 flies">
       <div class="panel prose">
         <h3>Dry flies</h3>
         <ul>{dryFlies.map((f) => <li>{f}</li>)}</ul>
       </div>
-      <div class="panel prose">
-        <h3>Nymphs</h3>
-        <ul>{nymphs.map((f) => <li>{f}</li>)}</ul>
+      <div class="stack">
+        <div class="panel prose">
+          <h3>Nymphs</h3>
+          <ul>{nymphs.map((f) => <li>{f}</li>)}</ul>
+        </div>
+        <p class="rod-note"><strong>Fishing recommendation:</strong> fly rods in line weights 1 to 3 (1 wt to 3 wt); tippet 0.08 to 0.12 mm (8X to 6X).</p>
       </div>
+    </div>
     </div>
   </div>
 
@@ -141,5 +146,19 @@ const nymphs = [
   .portrait { position: relative; isolation: isolate; }
   .portrait::before { content: ''; position: absolute; inset: 14px -14px -14px 14px; border: 1px solid var(--accent); border-radius: var(--radius); opacity: .55; z-index: -1; }
   .top { align-items: start; }
+  .packages { display: flex; flex-direction: column; gap: 24px; }
+  .flies { align-items: stretch; }
+  .flies .stack { height: 100%; }
+  .flies .stack .panel { flex: 1; }
+  .rod-note { margin: 0; padding: 14px 18px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+  .rod-note strong { color: var(--ink); }
+  .page-body { gap: clamp(32px, 3.5vw, 48px); }
+  .packages + .packages { margin-top: -24px; }
+  :global(main > .section.reviews) { padding-top: clamp(32px, 3.5vw, 48px); }
+  .packages + .packages h2 { margin-top: 0; }
+  .summary-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(20px, 4vw, 56px); }
+  .summary-box h3 { margin-top: 0; }
+  .panel h4 { font-size: 17px; font-weight: 600; line-height: 1.2; color: var(--ink); margin: 6px 0 -8px; }
+  .panel h4 + p { margin: 0; }
   .prose .btn { align-self: flex-start; margin-top: 8px; }
 </style>
