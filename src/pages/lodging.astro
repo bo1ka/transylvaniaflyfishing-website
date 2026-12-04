@@ -5,62 +5,75 @@ import { url } from '../lib/url';
 
 const places = [
   {
-    name: 'La Ivan Lodge',
-    kind: 'Traditional B&B, about 100 m from the river',
-    photo: 'river3',
-    text: [
-      'A traditional bed and breakfast, built and hosted by a hard-working, welcoming family in the very heart of Transylvania. The most rustic place in the area, and it comes with the fishing licence.',
-      'Two double rooms with private bathrooms, one double room with a shared bathroom across the hall, one double room with a sofa bed and shared bathroom, and a twin room in the attic. Extra folding beds on request. A shared, fully equipped open kitchen, dining and living area, and free wifi there.',
-      'Guests can cook their own meals; on request the host provides traditional lunch and dinner, all inclusive with drinks and coffee, between 20 June and 10 September. The whole place can be rented as an all-inclusive package.',
-    ],
-  },
-  {
-    name: 'Smida Park',
-    kind: 'Four-star mountain resort in Smida village',
-    photo: 'landscape2',
-    text: [
-      'The Smida Park mountain resort offers full hosting, accommodation and meals, in the most comfortable conditions in the area.',
-      'Ten rooms and thirty beds: six triple rooms, two double rooms, a two-room apartment and a four-bed room.',
-    ],
-  },
-  {
+    region: 'Lodging Transylvania',
     name: 'The Alex B&B',
     kind: 'On the bank of the Someșul Cald',
-    photo: 'river1',
+    photos: ['alex-1', 'alex-2', 'alex-3'],
     text: [
       'A unique location right on the river. You cannot help but feel at home here.',
       'All food is traditionally cooked and home made, with natural and organic products. Something special to eat can be arranged without any problem.',
     ],
   },
+  {
+    region: 'Lodging Bucovina',
+    name: 'Casa Câmpulungeană',
+    kind: 'Where time stands still and the soul finds its peace',
+    photos: ['casa-gate', 'casa-house', 'casa-garden', 'casa-sauna', 'casa-sign', 'casa-reception', 'casa-lounge', 'casa-bedroom', 'casa-room', 'casa-corridor', 'casa-stairs', 'casa-gate-sign', 'casa-food-sarmale', 'casa-food-platter', 'casa-food-easter', 'casa-food-picnic'],
+    text: [
+      'There are places you visit, and places where you feel you have come home, even when you cross the threshold for the first time. In the heart of storybook Bucovina, at the foot of the mountains that watch over Câmpulung Moldovenesc, Casa Câmpulungeană is not just a guesthouse, but an invitation to quiet, tradition and rediscovery.',
+      { h: 'Heartfelt hospitality and food as it used to be' },
+      'At Casa Câmpulungeană, our guests are our friends. We welcome you with a wide smile and a table full of fine dishes, prepared from old recipes faithfully kept in the family. From trout smoked in fir branches and porcini picked in the surrounding forests, to steaming poale-n brâu (sweet cheese pastries) and mountain blueberry jam, every meal is a feast of true flavours. Your gateway to adventure and spirituality.',
+    ],
+  },
 ];
 ---
-<Base title="Lodging · Outdoor Transylvania Fly Fishing Romania" description="Where you stay on a Outdoor Transylvania Fly Fishing Romania trip: family-run guest houses and a mountain resort by the rivers of the Apuseni Mountains." current="/lodging/">
-  <section class="wrap page-head">
-    <div class="stack">
-      <div class="eyebrow">Lodging</div>
-      <h1>A little of Transylvanian hospitality, in the very heart of it.</h1>
-    </div>
-    <p class="lead">The guest houses in the area are family businesses, clean and rustic, and the hosts will do their best to make you feel at home. Prices suit every budget, and every place is a short walk from the water. We arrange it all as part of your package.</p>
-  </section>
-
+<Base title="Lodging · Outdoor Transylvania Fly Fishing Romania" description="Where you stay on an Outdoor Transylvania Fly Fishing Romania trip: one guesthouse in Transylvania and one in Bucovina." current="/lodging/">
   <div class="wrap page-body">
-    {places.map((p) => (
+    <p class="lead intro">The guest houses in the area are family businesses, clean and rustic, and the hosts will do their best to make you feel at home. Prices suit every budget, and every place is a short walk from the water. We arrange it all as part of your package.</p>
+    {places.map((p, i) => (
+      <>
+      {i > 0 && <div class="wave-rule" aria-hidden="true"></div>}
       <article class="place">
-        <div class="frame ratio-32"><Photo class="photo" src={p.photo} alt={p.name} /></div>
+        <div class="frame ratio-32 fader" data-fader={p.photos.length > 1 ? '' : undefined}>
+          {p.photos.map((src, k) => <Photo class={`photo${k === 0 ? ' on' : ''}`} src={src} alt={p.name} />)}
+        </div>
         <div class="prose">
-          <div class="eyebrow">{p.kind}</div>
+          <div class="eyebrow">{p.region}</div>
           <h2>{p.name}</h2>
-          {p.text.map((t) => <p>{t}</p>)}
+          <p class="kind">{p.kind}</p>
+          {p.text.map((t) => (typeof t === 'string' ? <p>{t}</p> : <h3>{t.h}</h3>))}
         </div>
       </article>
+      </>
     ))}
     <div class="tint prose">
-      <p>Not sure which one fits? Tell Seb how many you are and how you like to travel, and he will place you. <a href={url('/book/')}>Book your trip</a></p>
+      <p>Tell Seb how many you are and where you would like to fish, and he will arrange your stay. <a href={url('/book/')}>Book your trip</a></p>
     </div>
   </div>
 </Base>
 
+<script>
+  document.querySelectorAll('[data-fader]').forEach((el) => {
+    const shots = [...el.querySelectorAll('img')];
+    if (shots.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0;
+    setInterval(() => {
+      shots[i].classList.remove('on');
+      i = (i + 1) % shots.length;
+      shots[i].classList.add('on');
+    }, 4000);
+  });
+</script>
+
 <style>
+  .fader { position: relative; }
+  .fader :global(img) { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s var(--ease), transform 1.8s var(--ease); }
+  .fader :global(img.on) { opacity: 1; }
+  .page-body { padding-top: clamp(28px, 3vw, 40px); gap: clamp(32px, 3.5vw, 48px); }
+  .intro { max-width: none; }
   .stack { display: flex; flex-direction: column; gap: 16px; }
+  .place .eyebrow { font-size: clamp(17px, 1.6vw, 22px); font-weight: 600; letter-spacing: .14em; }
+  .place .eyebrow::before { width: 44px; height: 2px; }
+  .kind { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--ink-2); margin-top: -6px; }
   .place { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(24px, 4vw, 56px); align-items: start; }
 </style>
