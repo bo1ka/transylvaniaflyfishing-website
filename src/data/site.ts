@@ -1,5 +1,6 @@
 export const site = {
   name: 'Transylvania Fly Fishing',
+  brand: 'Outdoor Transylvania Fly Fishing Romania',
   company: 'Outdoor Transylvania Fly Fishing Romania S.R.L.',
   email: 'transylvaniaflyfishing@yahoo.com',
   phones: ['+40 724 580 508', '+40 751 584 644'],
@@ -13,11 +14,8 @@ export const site = {
     { label: 'X (Twitter)', href: 'https://twitter.com/FlyOutdoor', icon: 'x' },
   ],
   partners: [
-    ['EFFA', 'http://www.effa.info/', 'logo_effa'],
-    ['Classic Fly Rod Craft', 'https://www.etsy.com/ie/shop/ClassicFlyRodCraft', 'logo_massimo'],
-    ['FFN Pro Shop', 'https://www.ffnproshop.com/', 'logo_proshop'],
     ['Zefix Fly Fishing', 'https://www.zefixflyfishing.de/', 'logo_zefix'],
-    ['Abendsprung', 'https://www.abendsprung.de/', 'logo_abendsprung'],
+    ['Troutline', 'https://www.troutline.ro/', 'logo_troutline'],
   ],
 };
 

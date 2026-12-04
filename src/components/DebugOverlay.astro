@@ -1,0 +1,164 @@
+<div id="dbg" hidden>
+  <div class="dbg-panel">
+    <strong>Debug</strong>
+    <label><input type="checkbox" data-flag="text" /> <span class="dbg-key dbg-key-text"></span> Text</label>
+    <label><input type="checkbox" data-flag="image" /> <span class="dbg-key dbg-key-image"></span> Images</label>
+  </div>
+  <div class="dbg-toast" hidden></div>
+  <div class="dbg-layer"></div>
+</div>
+
+<script is:inline>
+  (() => {
+    const KEY = 'tff-debug';
+    const root = document.getElementById('dbg');
+    const layer = root.querySelector('.dbg-layer');
+    const toast = root.querySelector('.dbg-toast');
+    const state = JSON.parse(localStorage.getItem(KEY) || '{}');
+    const page = location.pathname;
+    let items = [];
+    root.hidden = false;
+
+    const inside = (el) => root.contains(el);
+    const shown = (el) => {
+      const r = el.getBoundingClientRect();
+      return r.width > 1 && r.height > 1 && getComputedStyle(el).visibility !== 'hidden';
+    };
+
+    const textChunks = () => {
+      const found = new Set();
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (!node.nodeValue.trim()) continue;
+        let el = node.parentElement;
+        if (!el || inside(el) || el.closest('script, style, noscript')) continue;
+        const svgText = el.closest('svg text');
+        if (svgText) el = svgText;
+        else while (el.parentElement && getComputedStyle(el).display === 'inline') el = el.parentElement;
+        found.add(el);
+      }
+      return [...found].filter(shown);
+    };
+
+    const fileName = (src) => {
+      try {
+        const u = new URL(src, location.href);
+        const path = decodeURIComponent(u.searchParams.get('href') || u.pathname);
+        return path.split('?')[0].split('/').pop().replace(/\.[A-Za-z0-9_-]{6,}(\.\w+)$/, '$1');
+      } catch { return src; }
+    };
+
+    const images = () => {
+      const found = [];
+      document.body.querySelectorAll('*').forEach((el) => {
+        if (inside(el)) return;
+        if (el.tagName === 'IMG') return found.push({ el, name: fileName(el.currentSrc || el.src), note: el.alt });
+        if (el.tagName === 'svg' && el.getAttribute('role') === 'img') return found.push({ el, name: 'drawing', note: el.getAttribute('aria-label') || '' });
+        const bg = getComputedStyle(el).backgroundImage;
+        const m = bg && bg.match(/url\("?(?!data:)([^")]+)"?\)/);
+        if (m) found.push({ el, name: fileName(m[1]), note: 'background' });
+      });
+      return found.filter((f) => shown(f.el));
+    };
+
+    const say = (msg) => {
+      toast.textContent = msg;
+      toast.hidden = false;
+      clearTimeout(say.t);
+      say.t = setTimeout(() => (toast.hidden = true), 2200);
+    };
+
+    const copy = (ref) => {
+      const done = () => say('Copied: ' + ref);
+      if (navigator.clipboard) navigator.clipboard.writeText(ref).then(done, () => say(ref));
+      else say(ref);
+    };
+
+    const add = (kind, el, id, ref) => {
+      const box = document.createElement('div');
+      box.className = 'dbg-box dbg-' + kind;
+      const tag = document.createElement('button');
+      tag.type = 'button';
+      tag.className = 'dbg-tag';
+      tag.textContent = id;
+      tag.title = ref;
+      tag.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); copy(ref); });
+      box.append(tag);
+      layer.append(box);
+      items.push({ el, box, tag });
+    };
+
+    const build = () => {
+      layer.replaceChildren();
+      items = [];
+      if (state.text) textChunks().forEach((el, i) => {
+        const id = 'T' + (i + 1);
+        const words = el.textContent.replace(/\s+/g, ' ').trim();
+        add('text', el, id, `[${page} ${id}] "${words.length > 90 ? words.slice(0, 90) + '…' : words}"`);
+      });
+      if (state.image) images().forEach((f, i) => {
+        const id = 'I' + (i + 1);
+        add('image', f.el, id, `[${page} ${id}] ${f.name}${f.note ? ' (' + f.note + ')' : ''}`);
+      });
+      place();
+    };
+
+    const place = () => {
+      const taken = new Map();
+      const vh = innerHeight;
+      for (const { el, box, tag } of items) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh || r.width < 1) { box.style.display = 'none'; continue; }
+        box.style.display = '';
+        box.style.transform = `translate(${r.left}px, ${r.top}px)`;
+        box.style.width = r.width + 'px';
+        box.style.height = r.height + 'px';
+        const spot = Math.round(r.left / 8) + ':' + Math.round(r.top / 8);
+        const n = taken.get(spot) || 0;
+        taken.set(spot, n + 1);
+        tag.style.left = n * 40 + 'px';
+      }
+    };
+
+    let queued = false;
+    const later = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; place(); });
+    };
+
+    root.querySelectorAll('[data-flag]').forEach((input) => {
+      input.checked = !!state[input.dataset.flag];
+      input.addEventListener('change', () => {
+        state[input.dataset.flag] = input.checked;
+        localStorage.setItem(KEY, JSON.stringify(state));
+        build();
+      });
+    });
+    addEventListener('scroll', later, { passive: true, capture: true });
+    addEventListener('resize', later);
+    addEventListener('load', build);
+    setInterval(later, 600);
+    build();
+  })();
+</script>
+
+<style is:global>
+  #dbg { font: 13px/1.2 ui-sans-serif, system-ui, sans-serif; }
+  #dbg .dbg-layer { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; overflow: hidden; }
+  #dbg .dbg-box { position: absolute; left: 0; top: 0; box-sizing: border-box; pointer-events: none; }
+  #dbg .dbg-text { outline: 1.5px dashed #E6007E; outline-offset: -1px; }
+  #dbg .dbg-image { outline: 3px solid #0A84FF; outline-offset: -3px; }
+  #dbg .dbg-tag { position: absolute; top: 0; left: 0; pointer-events: auto; cursor: copy; border: 0; margin: 0; padding: 2px 5px; font: 700 11px/1.2 ui-monospace, Menlo, monospace; color: #fff; border-radius: 0 0 4px 0; }
+  #dbg .dbg-text .dbg-tag { background: #E6007E; transform: translateY(-100%); border-radius: 4px 4px 0 0; }
+  #dbg .dbg-image .dbg-tag { background: #0A84FF; top: auto; bottom: 0; border-radius: 0 4px 0 0; }
+  #dbg .dbg-panel { position: fixed; right: 14px; bottom: 14px; z-index: 2147483001; display: flex; align-items: center; gap: 12px; padding: 9px 12px; background: #111; color: #fff; border-radius: 10px; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); }
+  #dbg .dbg-panel label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+  #dbg .dbg-panel input { margin: 0; }
+  #dbg .dbg-key { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  #dbg .dbg-key-text { background: #E6007E; }
+  #dbg .dbg-key-image { background: #0A84FF; }
+  #dbg .dbg-toast { position: fixed; right: 14px; bottom: 62px; z-index: 2147483001; max-width: min(520px, calc(100vw - 28px)); padding: 8px 12px; background: #111; color: #fff; border-radius: 8px; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); }
+  #dbg[hidden], #dbg .dbg-toast[hidden] { display: none; }
+</style>

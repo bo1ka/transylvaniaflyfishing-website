@@ -6,6 +6,7 @@ import { site, tel } from '../data/site';
 import { logo } from '../data/images';
 import SocialLinks from '../components/SocialLinks.astro';
 import ReviewBadge from '../components/ReviewBadge.astro';
+import DebugOverlay from '../components/DebugOverlay.astro';
 
 interface Props {
   title: string;
@@ -19,10 +20,11 @@ const { title, description, current = '', hero = false } = Astro.props;
 const nav = [
   ['/', 'Home'],
   ['/guiding/', 'Guiding'],
-  ['/rivers/', 'Rivers'],
-  ['/trips/', 'Recent trips'],
+  ['/rivers/#apuseni', 'Transylvania'],
+  ['/rivers/#bucovina', 'Bucovina'],
   ['/veterans/', 'Veterans'],
   ['/lodging/', 'Lodging'],
+  ['/trips/', 'Recent trips'],
   ['/contact/', 'Contact'],
 ];
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -49,14 +51,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <header class="site-header" id="site-header">
       <div class="wrap bar">
         <a href={url('/')} class="brand">
-          <span class="brand-name">Transylvania Fly Fishing</span>
-          <span class="brand-sub">Apuseni · Bucovina</span>
+          <span class="brand-name">Fly Fishing</span>
+          <span class="brand-sub">Transylvania · Bucovina</span>
         </a>
         <input type="checkbox" id="menu" class="sr-only" />
         <label for="menu" class="menu-toggle">Menu</label>
         <nav class="nav">
           {nav.map(([href, label]) => (
-            <a href={url(href)} class:list={['nav-link', { active: href === current }]}>{label}</a>
+            <a href={url(href)} class:list={['nav-link', { active: href.split('#')[0] === current }]}>{label}</a>
           ))}
           <a href={url('/book/')} class="btn btn-accent btn-sm">Book your trip</a>
         </nav>
@@ -71,14 +73,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <div class="wrap"><div class="wave-rule foot-rule"></div></div>
       <div class="wrap foot">
         <div class="foot-col">
-          <span class="foot-brand">Transylvania Fly Fishing</span>
-          <span>Guided fly fishing in the Apuseni Mountains and Bucovina, Romania. Catch and release only.</span>
-        </div>
-        <div class="foot-col foot-links">
-          {nav.slice(1).map(([href, label]) => <a href={url(href)}>{label}</a>)}
-        </div>
-        <div class="foot-col">
-          <span>{site.company}</span>
+          <span>{site.brand}</span>
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <span>{site.phones.map((p, i) => <><a href={tel(p)}>{p}</a>{i < site.phones.length - 1 && ' · '}</>)}</span>
           <SocialLinks limit={3} direction="row" />
@@ -86,12 +81,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         <div class="foot-col">
           <span class="foot-label">Partners</span>
           <div class="partners">
-            {site.partners.map(([name, href, img]) => <a href={href} rel="noopener" title={name}><Image src={logo(img)} alt={name} height={72} /></a>)}
+            {site.partners.map(([name, href, img]) => <a href={href} rel="noopener" title={name}><Image src={logo(img)} alt={name} height={128} /></a>)}
           </div>
         </div>
       </div>
     </footer>
     <ReviewBadge />
+    <DebugOverlay />
   </body>
 </html>
 
@@ -137,21 +133,22 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   }
   .site-header { position: sticky; top: 0; z-index: 20; background: rgba(245, 242, 236, .88); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1px solid var(--line); transition: background-color .4s, border-color .4s, box-shadow .4s; }
   .site-header.scrolled { box-shadow: 0 10px 30px -22px rgba(28, 42, 38, .5); }
-  .bar { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .bar { max-width: 1480px; height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .menu-toggle { flex: 0 0 auto; }
   .brand { display: flex; flex-direction: column; gap: 5px; color: var(--ink); transition: color .4s; }
   .brand:hover { text-decoration: none; }
-  .brand-name { font-family: var(--serif); font-size: clamp(21px, 5.6vw, 27px); line-height: 1; font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
-  .brand-sub { display: flex; align-items: center; gap: 10px; font-size: clamp(10.5px, 2.9vw, 12.5px); line-height: 1; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); white-space: nowrap; transition: color .4s; }
+  .brand-name { align-self: center; font-family: var(--serif); font-size: clamp(21px, 5.6vw, 27px); line-height: 1; font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
+  .brand-sub { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: clamp(21px, 5.6vw, 27px); line-height: 1; font-weight: 600; letter-spacing: .02em; color: var(--accent); white-space: nowrap; transition: color .4s; }
   .brand-sub::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: .45; }
-  .nav { display: flex; gap: clamp(16px, 1.7vw, 26px); align-items: center; }
+  .nav { display: flex; gap: clamp(14px, 1.5vw, 24px); align-items: center; }
+  .nav .btn { white-space: nowrap; }
   .nav-link { position: relative; font-size: 17px; letter-spacing: .01em; white-space: nowrap; color: var(--ink); padding: 6px 0; transition: color .3s; }
   .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s var(--ease); }
   .nav-link:hover { color: var(--accent); text-decoration: none; }
   .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
   .menu-toggle { display: none; }
 
-  @media (max-width: 1180px) {
+  @media (max-width: 1360px) {
     .menu-toggle { display: inline-flex; align-items: center; border: 1px solid #CFC8BC; border-radius: var(--btn-radius); padding: 10px 16px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; min-height: 44px; cursor: pointer; }
     .nav { display: none; position: absolute; left: 0; right: 0; top: 76px; flex-direction: column; align-items: stretch; gap: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 12px var(--pad-x) 20px; }
     #menu:checked ~ .nav { display: flex; }
@@ -167,7 +164,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   :global(body.has-hero) .site-header:not(.scrolled) .brand,
   :global(body.has-hero) .site-header:not(.scrolled) .menu-toggle { color: var(--on-dark); border-color: rgba(245, 242, 236, .5); }
   :global(body.has-hero) .site-header:not(.scrolled) .brand-sub { color: #A9E6C8; }
-  @media (min-width: 1181px) {
+  @media (min-width: 1361px) {
     :global(body.has-hero) .site-header:not(.scrolled) .nav-link { color: var(--on-dark); }
     :global(body.has-hero) .site-header:not(.scrolled) .nav-link::after { background: var(--on-dark); }
   }
@@ -180,12 +177,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   .site-footer { margin-top: var(--section); background: var(--bg-2); }
   .foot-rule { margin-top: -6px; }
   .foot { padding-top: 40px; padding-bottom: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 28px; font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+  @media (min-width: 760px) { .foot { padding-left: max(var(--pad-x), calc(440px - (100vw - min(100vw, var(--wrap))) / 2)); } }
+  @media (max-width: 759px) { .foot { padding-bottom: 110px; } }
   .foot-col { display: flex; flex-direction: column; gap: 6px; }
-  .foot-brand { font-family: var(--serif); font-size: 24px; font-weight: 600; color: var(--ink); }
-  .foot-links a, .foot a { color: var(--ink-2); }
+  .foot a { color: var(--ink-2); }
   .foot a:hover { color: var(--accent); }
   .foot-label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  .partners { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .partners img { height: 36px; width: auto; display: block; filter: grayscale(1); opacity: .7; transition: filter .3s, opacity .3s; }
-  .partners a:hover img { filter: none; opacity: 1; }
+  .partners { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+  .partners img { height: 64px; width: auto; display: block; transition: opacity .3s; }
+  .partners a:hover img { opacity: .75; }
 </style>
