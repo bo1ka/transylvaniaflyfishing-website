@@ -2,7 +2,7 @@
 import Photo from './Photo.astro';
 
 interface Props {
-  slides: { src: string; alt: string; wide?: boolean }[];
+  slides: { src: string; alt: string; wide?: boolean; pano?: boolean }[];
 }
 
 const { slides } = Astro.props;
@@ -10,8 +10,8 @@ const { slides } = Astro.props;
 <div class="carousel" data-carousel>
   <div class="car-track">
     {slides.map((p) => (
-      <div class:list={['tile', { wide: p.wide }]}>
-        <Photo class="photo" sizes={p.wide ? '(min-width: 800px) 50vw, 90vw' : '(min-width: 800px) 30vw, 70vw'} src={p.src} alt={p.alt} />
+      <div class:list={['tile', { wide: p.wide, pano: p.pano }]}>
+        <Photo class="photo" sizes={p.wide || p.pano ? '(min-width: 800px) 50vw, 90vw' : '(min-width: 800px) 30vw, 70vw'} src={p.src} alt={p.alt} />
       </div>
     ))}
   </div>
@@ -53,6 +53,7 @@ const { slides } = Astro.props;
   .car-track::-webkit-scrollbar { display: none; }
   .tile { flex: 0 0 auto; height: clamp(260px, 34vw, 460px); aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--radius); background: var(--line-2); scroll-snap-align: start; }
   .tile.wide { aspect-ratio: 3 / 2; }
+  .tile.pano { aspect-ratio: 2 / 1; }
   .car-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(20, 30, 27, .55); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 3px; transition: background-color .2s; }
   .car-btn:hover { background: rgba(20, 30, 27, .8); }
   .car-btn.prev { left: 14px; }

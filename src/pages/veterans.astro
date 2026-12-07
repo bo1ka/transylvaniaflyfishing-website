@@ -1,6 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/url';
+import Carousel from '../components/Carousel.astro';
+
+const wide = [1, 2, 3, 5, 6, 7, 9, 18, 19, 22, 23, 27];
+const pano = [10, 13, 17, 20, 21, 24];
+const slides = Array.from({ length: 27 }, (_, k) => k + 1).map((n) => ({
+  src: `vet-${String(n).padStart(2, '0')}`,
+  alt: 'Veterans program on the river',
+  wide: wide.includes(n),
+  pano: pano.includes(n),
+}));
 ---
 <Base title="Veterans program · Outdoor Transylvania Fly Fishing Romania" description="A fly fishing program for military personnel, veterans, disabled veterans and their families, run by an Army veteran in the Romanian Carpathians. The first of its kind in Romania." current="/veterans/">
   <section class="wrap page-head vet-page">
@@ -47,6 +57,7 @@ import { url } from '../lib/url';
     <div class="prose full">
       <a href={url('/book/')} class="btn btn-accent">Ask about the program</a>
     </div>
+    <Carousel slides={slides} />
   </div>
 </Base>
 
