@@ -8,7 +8,7 @@ const places = [
     region: 'Lodging Transylvania',
     name: 'The Alex B&B',
     kind: "A fisherman's sanctuary in the heart of the Apuseni Mountains",
-    photos: ['alex-1', 'alex-2', 'alex-3'],
+    photos: ['alex-1', 'alex-2', 'alex-3', 'alex-6', 'alex-5', 'alex-4', 'alex-7', 'alex-8'],
     text: [
       "Tucked away in the unspoiled wilderness of Transylvania, at the foot of the Padiș karst plateau, the Alex Padiș Guesthouse is more than just a place to stay: it is your gateway to a legendary fishing adventure.",
       "Located right on the banks of a crystal-clear mountain river, the guesthouse offers you the rare privilege of stepping from the threshold directly into the rushing waters, teeming with vigorous grayling and wild brown trout.",
@@ -78,4 +78,11 @@ const places = [
   .place .eyebrow::before { width: 44px; height: 2px; }
   .kind { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--ink-2); margin-top: -6px; }
   .place { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  @media (min-width: 860px) {
+    .place { display: flow-root; }
+    .place .frame { float: left; width: 46%; margin: 6px clamp(28px, 4vw, 56px) 18px 0; }
+    .place .prose { display: block; max-width: none; }
+    .place .prose > * + * { margin-top: 14px; }
+    .place .prose .kind { margin-top: 8px; }
+  }
 </style>

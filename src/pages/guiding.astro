@@ -37,7 +37,7 @@ const nymphs = [
 <Base title="Guiding and packages · Outdoor Transylvania Fly Fishing Romania" description="Guided fly fishing days and all-inclusive packages on the rivers of the Apuseni Mountains and Bucovina. What is included, how a day works, recommended flies." current="/guiding/">
   <section class="wrap section guide-intro">
     <div class="grid-2">
-      <div class="portrait"><div class="frame ratio-45"><Photo class="photo" src="guide12" alt="Sebastian Budeanu" /></div></div>
+      <div class="portrait"><div class="frame ratio-45 fader" data-fader>{['seb-3', 'seb-2', 'seb-1', 'seb-4'].map((src, k) => <Photo class={`photo${k === 0 ? ' on' : ''}`} src={src} alt="Sebastian Budeanu" />)}</div></div>
       <div class="stack">
         <div class="eyebrow">Your guide</div>
         <h2 class="h-big">Sebastian D. Budeanu<br />Seb, on the river.</h2>
@@ -135,7 +135,23 @@ const nymphs = [
   <Reviews />
 </Base>
 
+<script>
+  document.querySelectorAll('[data-fader]').forEach((el) => {
+    const shots = [...el.querySelectorAll('img')];
+    if (shots.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0;
+    setInterval(() => {
+      shots[i].classList.remove('on');
+      i = (i + 1) % shots.length;
+      shots[i].classList.add('on');
+    }, 4000);
+  });
+</script>
+
 <style>
+  .fader { position: relative; }
+  .fader :global(img) { position: absolute; inset: 0; opacity: 0; object-position: center top; transition: opacity 1.2s var(--ease); }
+  .fader :global(img.on) { opacity: 1; }
   .stack { display: flex; flex-direction: column; gap: 16px; }
   .page-head { grid-template-columns: 1fr; gap: 20px; padding-top: clamp(28px, 3vw, 40px); }
   .page-head .lead { max-width: none; }
@@ -144,7 +160,6 @@ const nymphs = [
   .h-big { font-size: clamp(36px, 4.5vw, 60px); line-height: 1.02; letter-spacing: -.01em; }
   .bio { font-size: 16px; line-height: 1.7; color: var(--ink-2); }
   .portrait { position: relative; isolation: isolate; }
-  .portrait::before { content: ''; position: absolute; inset: 14px -14px -14px 14px; border: 1px solid var(--accent); border-radius: var(--radius); opacity: .55; z-index: -1; }
   .top { align-items: start; }
   .packages { display: flex; flex-direction: column; gap: 24px; }
   .flies { align-items: stretch; }
