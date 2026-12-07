@@ -44,7 +44,12 @@ const nymphs = [
         <p class="bio">Hello! My name is Sebastian and I am a fishing guide. My entire life I have spent learning to respect nature, the traditions and the people around me.</p>
         <p class="bio">Serving in the Romanian Army for more than 29 years has made me aware of the importance of trust and camaraderie and made me appreciate all the good things that life gives us. I am also a military veteran.</p>
         <p class="bio">I will be glad to share with you the beautiful experience of Transylvania and Bucovina, with all the history, wild nature, spectacular sights and beautiful rivers.</p>
-        <p class="bio">Guided tours of tourist attractions are also available. If you, or the family and friends travelling with you, would like a day away from the river, I can show you the places worth the detour: the old town of Cluj-Napoca, the Turda Salt Mine, the Apuseni Nature Park, the Vălul Miresei waterfall, the Medieval Fortress of Bologa and many others. Tell me what you would like to see and I will plan the day around it.</p>
+        <p class="bio">Guided tours of tourist attractions are also available. If you, or the family and friends travelling with you, would like a day away from the river, I can show you the places worth the detour:</p>
+        <ul class="bio tours">
+          <li><strong>Transylvania:</strong> the old town of Cluj-Napoca, the Turda Salt Mine, the Apuseni Nature Park, the Vălul Miresei waterfall, the Medieval Fortress of Bologa and many others.</li>
+          <li><strong>Bucovina:</strong> marvel at the UNESCO-listed painted monasteries of Voroneț, Moldovița and Sucevița, conquer the rugged Rarău Mountains and hike to the legendary Pietrele Doamnei (the Lady's Stones) rock formations. For an adrenaline rush, step out onto the Rarău Skywalk for breathtaking panoramic views above the clouds. You can also visit the Wood Art Museum and the Egg Museum.</li>
+        </ul>
+        <p class="bio">Tell me what you would like to see and I will plan the day around it.</p>
       </div>
     </div>
   </section>
@@ -159,7 +164,16 @@ const nymphs = [
   .guide-intro .grid-2 { align-items: start; }
   .h-big { font-size: clamp(36px, 4.5vw, 60px); line-height: 1.02; letter-spacing: -.01em; }
   .bio { font-size: 16px; line-height: 1.7; color: var(--ink-2); }
+  .tours { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
   .portrait { position: relative; isolation: isolate; }
+  @media (min-width: 860px) {
+    .guide-intro .grid-2 { display: flow-root; }
+    .guide-intro .portrait { float: left; width: 44%; margin: 0 clamp(32px, 5vw, 72px) 20px 0; }
+    .guide-intro .stack { display: block; }
+    .guide-intro .stack > * + * { margin-top: 16px; }
+    .guide-intro .tours { display: block; padding-left: 0; list-style-position: inside; }
+    .guide-intro .tours li + li { margin-top: 8px; }
+  }
   .top { align-items: start; }
   .packages { display: flex; flex-direction: column; gap: 24px; }
   .flies { align-items: stretch; }
