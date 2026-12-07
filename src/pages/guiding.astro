@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Reviews from '../components/Reviews.astro';
+import Carousel from '../components/Carousel.astro';
 import { url } from '../lib/url';
 import { site } from '../data/site';
 
@@ -33,6 +34,24 @@ const nymphs = [
   'Black Copper John, size 16 to 22',
   'Red Copper John, size 16 to 22',
 ];
+const tours = [
+  { src: 'tour-01', alt: 'The Medieval Fortress of Bologa' },
+  { src: 'tour-02', alt: 'The Vălul Miresei waterfall' },
+  { src: 'tour-03', alt: 'Inside the Turda Salt Mine' },
+  { src: 'tour-08', alt: 'Pietrele Doamnei in the Rarău Mountains' },
+  { src: 'tour-10', alt: 'Voroneț Monastery' },
+  { src: 'tour-05', alt: 'Gate tower of a painted monastery in Bucovina', wide: true },
+  { src: 'tour-06', alt: 'Painted monastery church in Bucovina' },
+  { src: 'tour-04', alt: 'Frescoes and iconostasis inside a monastery church' },
+  { src: 'tour-07', alt: 'Monastery gate with fresco' },
+  { src: 'tour-15', alt: 'Exterior frescoes of a painted monastery' },
+  { src: 'tour-16', alt: 'Monastery courtyard seen through an arch' },
+  { src: 'tour-12', alt: 'Viewing platform above the clouds in the Rarău Mountains' },
+  { src: 'tour-09', alt: 'Roadside monument in Bucovina' },
+  { src: 'tour-11', alt: 'Painted eggs at the Egg Museum' },
+  { src: 'tour-14', alt: 'Traditional loom and woven rugs' },
+  { src: 'tour-13', alt: 'Traditional Bucovina house interior' },
+];
 ---
 <Base title="Guiding and packages · Outdoor Transylvania Fly Fishing Romania" description="Guided fly fishing days and all-inclusive packages on the rivers of the Apuseni Mountains and Bucovina. What is included, how a day works, recommended flies." current="/guiding/">
   <section class="wrap section guide-intro">
@@ -63,7 +82,7 @@ const nymphs = [
   </section>
 
   <div class="wrap page-body">
-    <div class="frame ratio-219"><Photo class="photo" sizes="100vw" src="guide18" alt="Guiding in the Apuseni Mountains" /></div>
+    <Carousel slides={tours} />
 
     <div class="packages">
     <div class="prose">
