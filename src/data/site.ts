@@ -17,7 +17,7 @@ export const site = {
     ['Zefix Fly Fishing', 'https://www.zefixflyfishing.de/', 'logo_zefix'],
     ['Troutline', 'https://www.troutline.ro/', 'logo_troutline'],
     ['Axe & Knife', 'https://www.facebook.com/share/18fdhisW9g/', 'logo_axeknife'],
-    ['Project Healing Waters', 'https://projecthealingwaters.org/', 'logo_phw'],
+    ['Project Healing Waters', 'https://projecthealingwaters.org/', 'logo_phw_dark'],
   ],
 };
 
