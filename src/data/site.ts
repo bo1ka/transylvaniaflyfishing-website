@@ -11,7 +11,6 @@ export const site = {
     { label: 'Sebastian on Facebook', href: 'https://www.facebook.com/budeanu.sebastiaan', icon: 'facebook' },
     { label: 'Instagram', href: 'https://www.instagram.com/sebastiandbudeanu/', icon: 'instagram' },
     { label: 'YouTube', href: 'https://www.youtube.com/channel/UCJyxUU3s9G_vznLma96rAQQ', icon: 'youtube' },
-    { label: 'X (Twitter)', href: 'https://twitter.com/FlyOutdoor', icon: 'x' },
   ],
   partners: [
     ['Zefix Fly Fishing', 'https://www.zefixflyfishing.de/', 'logo_zefix'],
