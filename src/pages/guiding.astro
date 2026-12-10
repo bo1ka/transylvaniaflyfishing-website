@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
+import { Image } from 'astro:assets';
+import { logo } from '../data/images';
 import Reviews from '../components/Reviews.astro';
 import Carousel from '../components/Carousel.astro';
 import { url } from '../lib/url';
@@ -56,7 +58,7 @@ const tours = [
 <Base title="Guiding and packages · Outdoor Transylvania Fly Fishing Romania" description="Guided fly fishing days and all-inclusive packages on the rivers of the Apuseni Mountains and Bucovina. What is included, how a day works, recommended flies." current="/guiding/">
   <section class="wrap section guide-intro">
     <div class="grid-2">
-      <div class="portrait"><div class="frame ratio-45 fader" data-fader>{['seb-3', 'seb-2', 'seb-1', 'seb-4'].map((src, k) => <Photo class={`photo${k === 0 ? ' on' : ''}`} src={src} alt="Sebastian Budeanu" />)}</div></div>
+      <div class="portrait"><div class="frame ratio-45 fader" data-fader>{['seb-3', 'seb-2', 'seb-1', 'seb-4'].map((src, k) => <Photo class={`photo${k === 0 ? ' on' : ''}`} src={src} alt="Sebastian Budeanu" />)}<Image class="photo logo-slide" src={logo('logo_otffr')} alt="Outdoor Transylvania Fly Fishing Romania logo" width={800} height={800} /></div></div>
       <div class="stack">
         <div class="eyebrow">Your guide</div>
         <h2 class="h-big">Sebastian D. Budeanu<br />Seb, on the river.</h2>
@@ -156,6 +158,7 @@ const tours = [
   .fader { position: relative; }
   .fader :global(img) { position: absolute; inset: 0; opacity: 0; object-position: center top; transition: opacity 1.2s var(--ease); }
   .fader :global(img.on) { opacity: 1; }
+  .fader :global(img.logo-slide) { object-fit: contain; object-position: center; padding: 14%; background: var(--bg-2); }
   .stack { display: flex; flex-direction: column; gap: 16px; }
   .page-head { grid-template-columns: 1fr; gap: 20px; padding-top: clamp(28px, 3vw, 40px); }
   .page-head .lead { max-width: none; }

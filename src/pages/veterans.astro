@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/url';
 import Carousel from '../components/Carousel.astro';
+import Photo from '../components/Photo.astro';
 
 const wide = [1, 2, 3, 5, 6, 7, 9, 18, 19, 22, 23, 27];
 const pano = [10, 13, 17, 20, 21, 24];
@@ -18,12 +19,16 @@ const slides = Array.from({ length: 27 }, (_, k) => k + 1).map((n) => ({
       <div class="eyebrow">Veterans program</div>
       <h1>For all who are serving, and all who served.</h1>
     </div>
-    <p class="lead">This program is dedicated to military personnel of every category, especially retired personnel, veterans, disabled veterans, their family members and their companions.</p>
+    <div class="stack">
+      <p class="lead">As a military veteran, I've had the misfortune of going through this experience firsthand and of meeting other comrades who have faced or are facing such situations. It's as if we're fighting a battle right at home, and that's why I created this program.</p>
+      <p class="lead">This program is dedicated to military personnel of every category, especially retired personnel, veterans, disabled veterans, their family members and their companions.</p>
+    </div>
   </section>
 
   <div class="wrap page-body">
 
-    <div class="prose full">
+    <div class="prose full intro">
+      <div class="frame ratio-32 fader" data-fader>{['vetx-1', 'vetx-2', 'vetx-3', 'vetx-4', 'vetx-5'].map((src, k) => <Photo class={`photo${k === 0 ? ' on' : ''}`} src={src} alt="Veterans fly fishing with Outdoor Transylvania Fly Fishing Romania" />)}</div>
       <h2>Beyond the Frontline, There Is a Place of Peace.</h2>
       <p class="sub">Reconnection and Recovery Programs in Transylvania or Bucovina for the Military.</p>
       <p>You are used to being the shield for others, but we know that the hardest battles are sometimes fought in silence, long after the weapons have gone quiet. For active-duty personnel, retired military, and veterans dealing with the invisible scars of duty, including Post-Traumatic Stress Disorder (PTSD), we have created a unique travel concept.</p>
@@ -61,7 +66,30 @@ const slides = Array.from({ length: 27 }, (_, k) => k + 1).map((n) => ({
   </div>
 </Base>
 
+<script>
+  document.querySelectorAll('[data-fader]').forEach((el) => {
+    const shots = [...el.querySelectorAll('img')];
+    if (shots.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0;
+    setInterval(() => {
+      shots[i].classList.remove('on');
+      i = (i + 1) % shots.length;
+      shots[i].classList.add('on');
+    }, 4000);
+  });
+</script>
+
 <style>
+  .fader { position: relative; }
+  .fader :global(img) { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s var(--ease); }
+  .fader :global(img.on) { opacity: 1; }
+  @media (min-width: 860px) {
+    .intro { display: block; }
+    .intro .fader { float: left; width: 46%; margin: 6px clamp(28px, 4vw, 56px) 18px 0; }
+    .intro > * + * { margin-top: 14px; }
+    .intro > h2 { margin-top: 0; }
+    .intro > h3 { margin-top: 24px; }
+  }
   :global(main:has(.vet-page)) { background-color: #F2DEAB; padding-bottom: clamp(32px, 3.5vw, 48px); }
   :global(main:has(.vet-page) + .site-footer) { margin-top: 0; }
   .page-head { padding-top: clamp(28px, 3vw, 40px); }

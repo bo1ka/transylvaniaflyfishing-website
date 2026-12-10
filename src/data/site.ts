@@ -10,7 +10,6 @@ export const site = {
     { label: 'Facebook page', href: 'https://www.facebook.com/transylvaniaflyfishing', icon: 'facebook' },
     { label: 'Sebastian on Facebook', href: 'https://www.facebook.com/budeanu.sebastiaan', icon: 'facebook' },
     { label: 'Instagram', href: 'https://www.instagram.com/sebastiandbudeanu/', icon: 'instagram' },
-    { label: 'YouTube', href: 'https://www.youtube.com/channel/UCJyxUU3s9G_vznLma96rAQQ', icon: 'youtube' },
   ],
   partners: [
     ['Zefix Fly Fishing', 'https://www.zefixflyfishing.de/', 'logo_zefix'],
