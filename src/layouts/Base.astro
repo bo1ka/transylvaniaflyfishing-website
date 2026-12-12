@@ -92,6 +92,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       </div>
     </footer>
     <ReviewBadge />
+    {import.meta.env.PROD && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c8b1d39c4a284ac0a318767d80608dac"}'></script>}
   </body>
 </html>
 
