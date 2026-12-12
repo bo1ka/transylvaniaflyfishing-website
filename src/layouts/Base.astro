@@ -90,6 +90,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           </div>
         </div>
       </div>
+      <div class="wrap foot-bottom">
+        <span>Built with passion for both software development and fly fishing by <a href="https://www.linkedin.com/in/adrian-muresan-b9016b2b/" target="_blank" rel="noopener">Adrian Muresan</a></span>
+      </div>
     </footer>
     <ReviewBadge />
     {import.meta.env.PROD && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c8b1d39c4a284ac0a318767d80608dac"}'></script>}
@@ -184,8 +187,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   .site-footer { margin-top: clamp(32px, 3.5vw, 48px); background: var(--bg-2); }
   .foot-rule { margin-top: -6px; }
   .foot { padding-top: 40px; padding-bottom: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 28px; font-size: 13px; color: var(--ink-2); line-height: 1.6; }
-  @media (min-width: 760px) { .foot { padding-left: max(var(--pad-x), calc(440px - (100vw - min(100vw, var(--wrap))) / 2)); } }
-  @media (max-width: 759px) { .foot { padding-bottom: 110px; } }
+  @media (min-width: 760px) { .foot, .foot-bottom { padding-left: max(var(--pad-x), calc(440px - (100vw - min(100vw, var(--wrap))) / 2)); } }
+  .foot-bottom { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 24px; padding-top: 16px; padding-bottom: 24px; border-top: 1px solid var(--line-3); font-size: 12px; line-height: 1.6; color: var(--muted); }
+  .foot-bottom a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+  .foot-bottom a:hover { color: var(--accent); }
+  @media (max-width: 759px) { .foot-bottom { padding-bottom: 110px; } }
   .foot-col { display: flex; flex-direction: column; gap: 6px; }
   .foot a { color: var(--ink-2); }
   .foot a:hover { color: var(--accent); }
