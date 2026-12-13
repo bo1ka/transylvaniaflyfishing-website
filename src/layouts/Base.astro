@@ -143,12 +143,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   .site-header.scrolled { box-shadow: 0 10px 30px -22px rgba(28, 42, 38, .5); }
   .bar { max-width: 1480px; height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .menu-toggle { flex: 0 0 auto; }
-  .brand { display: flex; align-items: center; gap: clamp(8px, 1.2vw, 14px); color: var(--ink); transition: color .4s; }
+  .brand { display: flex; align-items: center; gap: clamp(8px, 1.2vw, 14px); color: var(--ink); transition: color .4s; min-width: 0; }
   .brand-logo { flex: none; width: clamp(36px, 8vw, 54px); height: auto; }
-  .brand-text { display: flex; flex-direction: column; gap: 5px; }
+  .brand-text { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
   .brand:hover { text-decoration: none; }
-  .brand-name { align-self: center; font-family: var(--serif); font-size: clamp(12.5px, 3.3vw, 20px); line-height: 1; font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
-  .brand-sub { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: clamp(12.5px, 3.3vw, 20px); line-height: 1; font-weight: 600; letter-spacing: .02em; color: var(--accent); white-space: nowrap; transition: color .4s; }
+  .brand-name { align-self: center; font-family: var(--serif); font-size: clamp(12.5px, 3.3vw, 20px); line-height: 1; font-weight: 600; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .brand-sub { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: clamp(12.5px, 3.3vw, 20px); line-height: 1; font-weight: 600; letter-spacing: .02em; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .4s; }
   .brand-sub::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: .45; }
   .nav { display: flex; gap: clamp(14px, 1.5vw, 24px); align-items: center; }
   .nav .btn { white-space: nowrap; }
