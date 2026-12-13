@@ -16,6 +16,7 @@ export const site = {
     ['Troutline', 'https://www.troutline.ro/', 'logo_troutline'],
     ['Axe & Knife', 'https://www.facebook.com/share/18fdhisW9g/', 'logo_axeknife'],
     ['Project Healing Waters', 'https://projecthealingwaters.org/', 'logo_phw_dark'],
+    ['Casa Câmpulungeană', 'https://www.facebook.com/share/1HSaHUyKKs/', 'logo_campulungeana'],
   ],
 };
 
