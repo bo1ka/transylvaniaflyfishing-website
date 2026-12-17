@@ -27,44 +27,47 @@ const whatsapp = `https://wa.me/${site.whatsapp.replace('+', '')}`;
     </div>
 
     <form class="panel form" id="booking" data-to={site.email} data-whatsapp={whatsapp}>
-      <div class="form-row">
-        <label class="field">First day<input type="date" name="from" required /></label>
-        <label class="field">Last day<input type="date" name="to" required /></label>
-      </div>
-      <p class="error" id="date-error" role="alert" hidden></p>
-      <p class="notice" id="season-note" role="status" hidden>These dates are outside the fishing season ({site.season}). You can still send the request, and Seb will tell you what is possible.</p>
-      <label class="field">Trip type
-        <select name="type">
-          <option>All-inclusive stay (lodging, meals, licences, guiding)</option>
-          <option>Guided days only (I arrange my own lodging)</option>
-          <option>Fishing and sightseeing (river days and local sights)</option>
-          <option>Veterans program</option>
-          <option>Course or something else (casting, tying, kids, custom)</option>
-        </select>
-      </label>
-      <div class="form-row">
-        <label class="field">Anglers<select name="anglers"><option>2</option><option>1</option><option>3</option><option>4 or more</option></select></label>
-        <label class="field">Region<select name="region"><option>Apuseni Mountains</option><option>Bucovina</option><option>Let Seb choose</option></select></label>
-      </div>
-      <div class="form-row">
-        <label class="field">Name<input type="text" name="name" required /></label>
-        <label class="field">Email<input type="email" name="email" required /></label>
-      </div>
-      <label class="field">Anything else<textarea name="message" rows="4" placeholder="Experience, equipment you need, airport pickup, non-fishing companions"></textarea></label>
-      <button type="submit" class="btn btn-accent">Send booking request</button>
-      <p class="fine">Opens your email app with the request filled in, addressed to {site.email}. No payment is taken on this site.</p>
-
-      <div class="sent tint" id="sent" tabindex="-1" hidden>
-        <strong>Your request is ready to send.</strong>
-        <p>If your email app did not open, send it one of these ways instead:</p>
-        <div class="sent-actions">
-          <a class="btn btn-accent btn-sm" id="send-whatsapp" rel="noopener" target="_blank">Send on WhatsApp</a>
-          <a class="btn btn-sm btn-outline" id="send-email">Open email app again</a>
-          <button type="button" class="btn btn-sm btn-outline" id="copy">Copy the message</button>
+      <noscript>Please use the phone or WhatsApp link on this page to request a trip. This form needs JavaScript.</noscript>
+      <fieldset id="booking-fields" disabled>
+        <div class="form-row">
+          <label class="field">First day<input type="date" name="from" required /></label>
+          <label class="field">Last day<input type="date" name="to" required /></label>
         </div>
-        <p class="fine">Or copy it and email it to <a href={`mailto:${site.email}`}>{site.email}</a> from your webmail.</p>
-        <textarea id="summary" rows="9" readonly aria-label="Your booking request"></textarea>
-      </div>
+        <p class="error" id="date-error" role="alert" hidden></p>
+        <p class="notice" id="season-note" role="status" hidden>These dates are outside the fishing season ({site.season}). You can still send the request, and Seb will tell you what is possible.</p>
+        <label class="field">Trip type
+          <select name="type">
+            <option>All-inclusive stay (lodging, meals, licences, guiding)</option>
+            <option>Guided days only (I arrange my own lodging)</option>
+            <option>Fishing and sightseeing (river days and local sights)</option>
+            <option>Veterans program</option>
+            <option>Course or something else (casting, tying, kids, custom)</option>
+          </select>
+        </label>
+        <div class="form-row">
+          <label class="field">Anglers<select name="anglers"><option>2</option><option>1</option><option>3</option><option>4 or more</option></select></label>
+          <label class="field">Region<select name="region"><option>Apuseni Mountains</option><option>Bucovina</option><option>Let Seb choose</option></select></label>
+        </div>
+        <div class="form-row">
+          <label class="field">Name<input type="text" name="name" required /></label>
+          <label class="field">Email<input type="email" name="email" required /></label>
+        </div>
+        <label class="field">Anything else<textarea name="message" rows="4" placeholder="Experience, equipment you need, airport pickup, non-fishing companions"></textarea></label>
+        <button type="submit" class="btn btn-accent">Send booking request</button>
+        <p class="fine">Opens your email app with the request filled in, addressed to {site.email}. No payment is taken on this site.</p>
+
+        <div class="sent tint" id="sent" tabindex="-1" hidden>
+          <strong>Your request is ready to send.</strong>
+          <p>If your email app did not open, send it one of these ways instead:</p>
+          <div class="sent-actions">
+            <a class="btn btn-accent btn-sm" id="send-whatsapp" rel="noopener" target="_blank">Send on WhatsApp</a>
+            <a class="btn btn-sm btn-outline" id="send-email">Open email app again</a>
+            <button type="button" class="btn btn-sm btn-outline" id="copy">Copy the message</button>
+          </div>
+          <p class="fine">Or copy it and email it to <a href={`mailto:${site.email}`}>{site.email}</a> from your webmail.</p>
+          <textarea id="summary" rows="9" readonly aria-label="Your booking request"></textarea>
+        </div>
+      </fieldset>
     </form>
   </div>
 </Base>
@@ -152,6 +155,9 @@ const whatsapp = `https://wa.me/${site.whatsapp.replace('+', '')}`;
     location.href = mailto;
   });
 
+  // Only enable submission once the handler can prevent a native GET with guest details.
+  (document.getElementById('booking-fields') as HTMLFieldSetElement).disabled = false;
+
   copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(summary.value);
@@ -173,6 +179,7 @@ const whatsapp = `https://wa.me/${site.whatsapp.replace('+', '')}`;
   .season span { color: var(--ink-2); font-size: 13px; }
   .steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
   .steps strong { color: var(--ink); font-weight: 500; }
+  #booking-fields { display: contents; }
   .form { display: flex; flex-direction: column; gap: 16px; }
   .form .btn { align-self: flex-start; }
   .fine { font-size: 12px; line-height: 1.5; color: var(--muted); }
