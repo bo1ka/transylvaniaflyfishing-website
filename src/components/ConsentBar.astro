@@ -1,0 +1,82 @@
+---
+/**
+ * Asks before counting visits. Cloudflare Web Analytics loads only after "Allow":
+ * no answer and "No thanks" both send nothing. The footer's "Privacy settings" button reopens the bar.
+ */
+---
+<section class="consent-bar" id="consent-bar" aria-label="Visit statistics consent" tabindex="-1" hidden>
+  <div class="copy">
+    <strong>Allow anonymous visit stats?</strong>
+    <span>We count page visits with Cloudflare Web Analytics, to see which pages are useful. No ads, and nothing you type in our forms. The site works the same either way. <span id="consent-now"></span></span>
+  </div>
+  <div class="actions">
+    <button type="button" class="btn btn-sm choice" data-consent="granted">Allow</button>
+    <button type="button" class="btn btn-sm choice" data-consent="denied">No thanks</button>
+  </div>
+</section>
+
+<script>
+  const KEY = 'analytics-consent';
+  const TOKEN = 'c8b1d39c4a284ac0a318767d80608dac';
+  const bar = document.getElementById('consent-bar')!;
+  const now = document.getElementById('consent-now')!;
+  const settings = document.getElementById('privacy-settings')!;
+
+  // Without storage the answer lasts for this page only, and the next page asks again.
+  let choice: string | null = null;
+  try { choice = localStorage.getItem(KEY); } catch {}
+
+  let counting = false;
+  const count = () => {
+    if (counting || !import.meta.env.PROD) return;
+    counting = true;
+    const beacon = document.createElement('script');
+    beacon.type = 'module';
+    beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    beacon.dataset.cfBeacon = JSON.stringify({ token: TOKEN });
+    document.body.append(beacon);
+  };
+
+  if (choice === 'granted') count();
+  else if (choice !== 'denied') bar.hidden = false;
+
+  let reopened = false;
+  settings.addEventListener('click', () => {
+    now.textContent = choice === 'granted' ? 'Right now: allowed.' : choice === 'denied' ? 'Right now: not allowed.' : '';
+    reopened = true;
+    bar.hidden = false;
+    bar.focus();
+  });
+
+  bar.addEventListener('click', (event) => {
+    const answer = (event.target as HTMLElement).closest<HTMLElement>('[data-consent]')?.dataset.consent;
+    if (!answer) return;
+    choice = answer;
+    try { localStorage.setItem(KEY, answer); } catch {}
+    bar.hidden = true;
+    if (reopened) settings.focus({ preventScroll: true });
+    if (answer === 'granted') count();
+    // The beacon cannot be switched off once it runs, so a changed mind starts the page afresh without it.
+    else if (counting) location.reload();
+  });
+</script>
+
+<style>
+  .consent-bar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 26; width: calc(100% - 32px); max-width: 760px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 20px; background: var(--surface); color: var(--ink-2); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 4px 10px rgba(12, 20, 17, .12), 0 24px 50px -14px rgba(12, 20, 17, .45); font-size: 14px; line-height: 1.5; }
+  .consent-bar[hidden] { display: none; }
+  .consent-bar:focus { outline: none; }
+  .copy { display: flex; flex-direction: column; gap: 2px; }
+  .copy strong { font-family: var(--serif); font-size: 21px; line-height: 1.2; font-weight: 600; color: var(--ink); }
+  .actions { flex: 0 0 auto; display: flex; gap: 8px; }
+  .choice { background: var(--accent-tint); color: var(--accent-hover); border: 1px solid var(--accent); white-space: nowrap; }
+  .choice:hover { background: var(--accent); color: #fff; }
+
+  /* One floating card at a time, and the footer can always scroll clear of the bar. */
+  :global(body:has(#consent-bar:not([hidden])) .review-badge) { visibility: hidden; }
+  :global(body:has(#consent-bar:not([hidden])) .site-footer) { padding-bottom: 120px; }
+  @media (max-width: 640px) {
+    .consent-bar { flex-direction: column; align-items: stretch; gap: 12px; width: calc(100% - 16px); bottom: 8px; padding: 14px 16px; }
+    .choice { flex: 1; min-height: 44px; }
+    :global(body:has(#consent-bar:not([hidden])) .site-footer) { padding-bottom: 150px; }
+  }
+</style>

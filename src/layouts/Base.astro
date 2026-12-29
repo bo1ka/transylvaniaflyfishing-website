@@ -6,6 +6,7 @@ import { site, tel } from '../data/site';
 import { logo } from '../data/images';
 import SocialLinks from '../components/SocialLinks.astro';
 import ReviewBadge from '../components/ReviewBadge.astro';
+import ConsentBar from '../components/ConsentBar.astro';
 
 interface Props {
   title: string;
@@ -89,11 +90,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         </div>
       </div>
       <div class="wrap foot-bottom">
+        <button type="button" class="privacy-settings" id="privacy-settings">Privacy settings</button>
         <span>Built with passion for both software development and fly fishing by <a href="https://www.linkedin.com/in/adrian-muresan-b9016b2b/" target="_blank" rel="noopener">Adrian Muresan</a></span>
       </div>
     </footer>
     <ReviewBadge />
-    {import.meta.env.PROD && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c8b1d39c4a284ac0a318767d80608dac"}'></script>}
+    <ConsentBar />
   </body>
 </html>
 
@@ -189,6 +191,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   .foot-bottom { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 24px; padding-top: 16px; padding-bottom: 24px; border-top: 1px solid var(--line-3); font-size: 12px; line-height: 1.6; color: var(--muted); }
   .foot-bottom a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
   .foot-bottom a:hover { color: var(--accent); }
+  .privacy-settings { border: 0; padding: 0; background: none; font: inherit; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .privacy-settings:hover { color: var(--accent); }
   @media (max-width: 759px) { .foot-bottom { padding-bottom: 110px; } }
   .foot-col { display: flex; flex-direction: column; gap: 6px; }
   .foot a { color: var(--ink-2); }
